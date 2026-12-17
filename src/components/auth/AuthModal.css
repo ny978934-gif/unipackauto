@@ -211,6 +211,19 @@
   margin-top: 2px;
 }
 
+.auth-forgot-password {
+  margin: -4px 0 0;
+  text-align: right;
+  font-size: 13px;
+}
+
+.auth-forgot-password a {
+  color: #4a3f2f;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ── Password wrapper ── */
 .auth-pwd-wrap {
   position: relative;

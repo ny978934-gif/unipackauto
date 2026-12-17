@@ -20,6 +20,8 @@ import Inquiry from "./admin/Inquiry.jsx";
 import QuoteRequests from "./admin/QuoteRequests.jsx";
 import SparePartsUploader from "./admin/SparePartsUploader.jsx";
 import AdminLogin from "./components/login.jsx";
+import CustomerLoginPage from "./components/auth/CustomerLoginPage.jsx";
+import { ForgotPassword, ResetPassword } from "./components/auth/PasswordRecovery.jsx";
 import AdminProtectedRoute from "./admin/AdminProtectedRoute.jsx";
 import UserManagement from "./admin/UserManagement.jsx";
 import UserProtectedRoute from "./user/UserProtectedRoute.jsx";
@@ -30,7 +32,7 @@ import "./components/UnifiedTheme.css";
 function HashScroll() {
   const location = useLocation();
   useEffect(() => {
-    if (!location.hash) return;
+    if (!location.hash || location.pathname.includes("reset-password")) return;
     const scrollToHash = () => {
       const target = document.querySelector(location.hash);
       if (!target) return;
@@ -48,15 +50,19 @@ function AppShell() {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith("/admin");
   const isUser = location.pathname === "/user";
+  const isStandaloneAuth = ["/login", "/forgot-password", "/reset-password"].includes(location.pathname);
 
   return (
     <>
-      {!isAdmin && !isUser && <Navbar />}
+      {!isAdmin && !isUser && !isStandaloneAuth && <Navbar />}
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/get-quote" element={<GetQuote />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/login" element={<CustomerLoginPage />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/products" element={<MachineProducts />} />
           <Route path="/products/:categorySlug" element={<Products type="machine" />} />
           <Route path="/products/:categorySlug/:productSlug" element={<ProductDetails type="machine" />} />
@@ -67,6 +73,10 @@ function AppShell() {
           {/* Admin */}
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/setup" element={<AdminLogin />} />
+          <Route path="/admin/forgot-password" element={<ForgotPassword audience="admin" />} />
+          <Route path="/admin/reset-password" element={<ResetPassword audience="admin" />} />
+          <Route path="/admin/portal-forgot-password" element={<ForgotPassword audience="portal" />} />
+          <Route path="/admin/portal-reset-password" element={<ResetPassword audience="portal" />} />
           <Route path="/admin" element={<AdminProtectedRoute />}>
             <Route element={<AdminLayout />}>
               <Route index element={<Dashboard />} />
@@ -85,7 +95,7 @@ function AppShell() {
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
-      {!isAdmin && !isUser && <Footer />}
+      {!isAdmin && !isUser && !isStandaloneAuth && <Footer />}
     </>
   );
 }

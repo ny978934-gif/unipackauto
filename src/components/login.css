@@ -113,6 +113,17 @@
   font-weight: 600;
 }
 
+.admin-login-forgot-link {
+  margin: 14px 0 0;
+  text-align: center;
+}
+
+.password-recovery-success {
+  margin: 0 0 16px;
+  color: #256b3a;
+  font-size: 14px;
+}
+
 .admin-login-setup-closed p {
   margin: 0 0 12px;
 }

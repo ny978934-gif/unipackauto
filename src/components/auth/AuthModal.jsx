@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useCart } from "../../context/CartContext";
 import "./AuthModal.css";
@@ -191,6 +192,12 @@ export default function AuthModal({ isOpen, onClose, defaultTab = "login" }) {
                 </button>
               </div>
             </div>
+
+            <p className="auth-forgot-password">
+              <Link to="/forgot-password" state={{ email: loginEmail }} onClick={onClose}>
+                Forgot Password?
+              </Link>
+            </p>
 
             <button type="submit" className="auth-submit" disabled={loading}>
               {loading ? <span className="auth-spinner" /> : "Log In"}

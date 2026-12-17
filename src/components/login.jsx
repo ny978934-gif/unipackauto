@@ -6,14 +6,16 @@ import logo from "../assests/logo.jpeg";
 import "./login.css";
 
 export default function AdminLogin() {
+  const location = useLocation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirmation, setPasswordConfirmation] = useState("");
   const [userId, setUserId] = useState("");
-  const [loginType, setLoginType] = useState("admin");
+  const [loginType, setLoginType] = useState(
+    location.state?.loginType === "user" ? "user" : "admin"
+  );
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const location = useLocation();
   const navigate = useNavigate();
   const { portalLogin } = useAuth();
   const isSetup = location.pathname === "/admin/setup";
@@ -166,6 +168,16 @@ export default function AdminLogin() {
                 ? (isSetup ? "Creating admin…" : "Signing in…")
                 : (isSetup ? "Create admin account" : loginType === "admin" ? "Admin Login" : "User Login")}
             </button>
+            {!isSetup && (
+              <p className="admin-login-setup-link admin-login-forgot-link">
+                <Link
+                  to={loginType === "admin" ? "/admin/forgot-password" : "/admin/portal-forgot-password"}
+                  state={{ email }}
+                >
+                  Forgot Password?
+                </Link>
+              </p>
+            )}
         </form>
         {!isSetup && (
           <p className="admin-login-setup-link">
